@@ -1,0 +1,17 @@
+# 전체 쿠버네티스 데이터 플레인을 구성하는 yaml을 모은 파일
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - ingress-class-params.yaml
+  - ingress-class.yaml
+  - was-deployment.yaml
+  - was-service.yaml
+  - was-hpa.yaml
+  - was-pdb.yaml
+  - web-deployment.yaml
+  - web-service.yaml
+  - web-hpa.yaml
+  - web-pdb.yaml
+  - ingress.yaml

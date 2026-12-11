@@ -1,0 +1,13 @@
+# .github 하위에 위치
+# ci.yml에서 사용하는 github-actions의 버전이 업데이트되면 자동 업데이트 제안 하는 역활
+# 소스코드 체크아웃 : actions/checkout@v7 => actions/checkout@v8 나왔다면 -> 갱신 제안
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    # 주 단위 체크
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - ci

@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: ai-cp2-03
+
+# Replica, HPA, PDB, NodePool 설정은 ../../base의 저비용 구성을 상속한다.
+# 이 overlay에서는 해당 설정을 덮어쓰지 않는다.
+resources:
+- ../../base
+
+commonLabels:
+  environment: dev
+
+# CI가 갱신하는 이미지 주소 및 태그. 실제 ECR/태그와 일치해야 한다.
+images:
+- name: WAS_IMAGE
+  newName: 827913617635.dkr.ecr.ap-northeast-1.amazonaws.com/ai-cp2-03-eks-auto-dev-ct/was
+  newTag: dev-latest
+- name: WEB_IMAGE
+  newName: 827913617635.dkr.ecr.ap-northeast-1.amazonaws.com/ai-cp2-03-eks-auto-dev-ct/web
+  newTag: dev-latest
