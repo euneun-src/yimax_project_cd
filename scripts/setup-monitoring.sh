@@ -4,7 +4,7 @@ set -euo pipefail
 
 # 인자: GitHub 소유자, CD 저장소 이름, 브랜치 이름이다.
 GITHUB_OWNER="${1:-}"
-CD_REPOSITORY="${2:-2gi_yimax_project_cd}"
+CD_REPOSITORY="${2:-yimax_project_cd}"
 CD_BRANCH="${3:-main}"
 
 if [[ -z "${GITHUB_OWNER}" ]]; then

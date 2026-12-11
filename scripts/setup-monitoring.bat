@@ -9,7 +9,7 @@ set "CD_REPOSITORY=%~2"
 set "CD_BRANCH=%~3"
 
 rem 선택 인자에 기본값을 설정한다.
-if not defined CD_REPOSITORY set "CD_REPOSITORY=2gi_yimax_project_cd"
+if not defined CD_REPOSITORY set "CD_REPOSITORY=yimax_project_cd"
 if not defined CD_BRANCH set "CD_BRANCH=main"
 
 if not defined GITHUB_OWNER (
