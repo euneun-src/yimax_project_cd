@@ -9,7 +9,7 @@ if "%~1"=="" (
   if defined CI_INFRA_DIR (
     set "CI_INFRA_DIR=%CI_INFRA_DIR%"
   ) else (
-    set "CI_INFRA_DIR=%ROOT_DIR%\..\devops_tf_k8s_ci\infra"
+    set "CI_INFRA_DIR=%ROOT_DIR%\..\yimax_project_ci\infra"
   )
 ) else (
   set "CI_INFRA_DIR=%~1"

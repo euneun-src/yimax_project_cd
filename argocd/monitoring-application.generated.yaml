@@ -1,5 +1,5 @@
 # Argo CD가 Prometheus/Grafana Helm Chart와 이 저장소의 추가 리소스를 함께 관리한다.
-# 아래 AhnYoungHo1, 2gi_devops_tf_k8s_cd, main 값은 설치 스크립트가 실제 값으로 치환한다.
+# 아래 AhnYoungHo1, 2gi_yimax_project_cd, main 값은 설치 스크립트가 실제 값으로 치환한다.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -29,12 +29,12 @@ spec:
           - $values/monitoring/kube-prometheus-stack-values.yaml
 
     # 두 번째 source: 현재 tf-k8s-cd 저장소를 values 전용 source로 등록한다.
-    - repoURL: https://github.com/AhnYoungHo1/2gi_devops_tf_k8s_cd.git
+    - repoURL: https://github.com/AhnYoungHo1/2gi_yimax_project_cd.git
       targetRevision: main
       ref: values
 
     # 세 번째 source: Dashboard, ServiceMonitor, Alert Rule 등 추가 리소스를 배포한다.
-    - repoURL: https://github.com/AhnYoungHo1/2gi_devops_tf_k8s_cd.git
+    - repoURL: https://github.com/AhnYoungHo1/2gi_yimax_project_cd.git
       targetRevision: main
       path: monitoring/resources
 
