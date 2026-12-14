@@ -5,17 +5,17 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   # Grafana/Prometheus에서 식별할 ServiceMonitor 이름이다.
-  name: ai-cp2-15-was
+  name: ai-cp2-03-was
   # ServiceMonitor 자체는 monitoring namespace에 둔다.
   namespace: monitoring
   labels:
     # 운영 목적을 설명하는 사용자 라벨이다.
-    app.kubernetes.io/part-of: ai-cp2-15
+    app.kubernetes.io/part-of: ai-cp2-03
 spec:
-  # ai-cp2-15 namespace 안에서 수집 대상 Service를 찾는다.
+  # ai-cp2-03 namespace 안에서 수집 대상 Service를 찾는다.
   namespaceSelector:
     matchNames:
-      - ai-cp2-15
+      - ai-cp2-03
 
   # 아래 라벨을 가진 Service를 수집 대상으로 선택한다.
   # 기존 service-was.yaml의 metadata.labels에 app: was가 있어야 한다.

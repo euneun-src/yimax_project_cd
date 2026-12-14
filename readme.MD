@@ -41,18 +41,18 @@ L Pod 업데이트 순차 교체 진행
    ./scripts/setup-monitoring.sh edu2ucoc devops_tf_k8s_cd main
    ---
     Warning: metadata.finalizers: "resources-finalizer.argocd.argoproj.io": prefer a domain-qualified finalizer name including a path (/) to avoid accidental conflicts with other finalizer writers
-    application.argoproj.io/ai-cp2-15-monitoring created
+    application.argoproj.io/ai-cp2-03-monitoring created
     [OK] Argo CD monitoring Application 등록 완료
         생성 파일: C:\Users\Dell 3571\Desktop\workspaces\devops_tf_k8s_cd\scripts\..\argocd\monitoring-application.generated.yaml
-        확인 명령: kubectl get application -n argocd ai-cp2-15-monitoring
+        확인 명령: kubectl get application -n argocd ai-cp2-03-monitoring
    ```
     - 결과 확인
     ```
     kubectl get applications -n argocd
     ---
     NAME                   SYNC STATUS   HEALTH STATUS
-    ai-cp2-15              Synced        Healthy
-    ai-cp2-15-monitoring   OutOfSync     Missing         <- 확인
+    ai-cp2-03              Synced        Healthy
+    ai-cp2-03-monitoring   OutOfSync     Missing         <- 확인
     ```
 
 ## 2. Argo CD를 이용한 Prometheus 및 Grafana 설치 
@@ -63,7 +63,7 @@ L Pod 업데이트 순차 교체 진행
     ./scripts/open-argocd.sh
     ```
 
-    - 브라우저 화면 > ai-cp2-15-monitoring Application을 선택 선택
+    - 브라우저 화면 > ai-cp2-03-monitoring Application을 선택 선택
     - 모니터링 설치 (Sync)
         - `SYNC` 클릭 
         - 옵션 유지
@@ -93,8 +93,8 @@ L Pod 업데이트 순차 교체 진행
         kubectl get applications -n argocd
         ---
         NAME                   SYNC STATUS   HEALTH STATUS
-        ai-cp2-15              Synced        Healthy
-        ai-cp2-15-monitoring   Synced        Healthy            <- 목표 상태
+        ai-cp2-03              Synced        Healthy
+        ai-cp2-03-monitoring   Synced        Healthy            <- 목표 상태
 
     - pod 확인
         kubectl get pods -n monitoring
@@ -221,19 +221,19 @@ Connections
 - HPA 상태 모니터링
     - 검색
     ```
-    ai-cp2-15 Kubernetes Autoscaling
+    ai-cp2-03 Kubernetes Autoscaling
     ```
 
 ## 6. 부하 테스트 및 HPA 자동 확장
 - 확인
 ```
-kubectl get hpa -n ai-cp2-15
+kubectl get hpa -n ai-cp2-03
 ---
 NAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
 was    Deployment/was   cpu: 2%/60%   1         3         1          143m
 web    Deployment/web   cpu: 1%/60%   1         3         1          143m
 
-kubectl top pods -n ai-cp2-15
+kubectl top pods -n ai-cp2-03
 ---
 NAME                   CPU(cores)   MEMORY(bytes)   
 was-865799b674-x9485   2m           41Mi            
@@ -250,8 +250,8 @@ i-048ca19a17c4b3de0   Ready    <none>   143m   v1.35.9-eks-577a51e
 
 - 부하 변화 모니터링 구성
 ```
-kubectl get hpa -n ai-cp2-15 -w
-kubectl get pods -n ai-cp2-15 -w
+kubectl get hpa -n ai-cp2-03 -w
+kubectl get pods -n ai-cp2-03 -w
 kubectl get nodes -w
 ```
 ![alt text](image-4.png)
@@ -260,17 +260,17 @@ kubectl get nodes -w
     - Load Generator 실행
     ```
     # WEB에 부하 
-    kubectl run load-generator -n ai-cp2-15 --image=busybox:1.36 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O /dev/null http://web-service; done"
+    kubectl run load-generator -n ai-cp2-03 --image=busybox:1.36 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O /dev/null http://web-service; done"
 
     # WAS에 직접 부하(부족하면)
-    kubectl run load-was -n ai-cp2-15 --image=busybox:1.36 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O /dev/null http://was-service:8000/health; done"
+    kubectl run load-was -n ai-cp2-03 --image=busybox:1.36 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O /dev/null http://was-service:8000/health; done"
     ```
     ![alt text](image-5.png)
     ![alt text](image-6.png)
 
 - 부하 테스트 종료 명령어
     ```
-    kubectl delete pod load-generator -n ai-cp2-15 --ignore-not-found
+    kubectl delete pod load-generator -n ai-cp2-03 --ignore-not-found
     ```
     ![alt text](image-7.png)
     ![alt text](image-8.png)
