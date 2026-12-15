@@ -26,7 +26,7 @@ spec:
             kube_horizontalpodautoscaler_status_current_replicas{namespace="ai-cp2-03"}
             >=
             kube_horizontalpodautoscaler_spec_max_replicas{namespace="ai-cp2-03"}
-          for: 5m
+          for: 1m
           labels:
             severity: warning
           annotations:
