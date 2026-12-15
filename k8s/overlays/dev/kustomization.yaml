@@ -15,10 +15,10 @@ commonLabels:
 images:
 - name: WAS_IMAGE
   newName: 827913617635.dkr.ecr.ap-northeast-1.amazonaws.com/ai-cp2-03-eks-auto-dev-ct/was
-  newTag: a552048187e1
+  newTag: 0b11bd5b02d3
 - name: WEB_IMAGE
   newName: 827913617635.dkr.ecr.ap-northeast-1.amazonaws.com/ai-cp2-03-eks-auto-dev-ct/web
-  newTag: a552048187e1
+  newTag: 0b11bd5b02d3
 patches:
 - patch: |-
     apiVersion: apps/v1
