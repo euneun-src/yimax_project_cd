@@ -6,6 +6,7 @@ metadata:
   namespace: monitoring
   labels:
     app.kubernetes.io/part-of: ai-cp2-03
+    release: kube-prometheus-stack
 spec:
   groups:
     - name: ai-cp2-03.autoscaling
