@@ -36,3 +36,6 @@ patches:
                 secretKeyRef:
                   name: yimax-session
                   key: SECRET_KEY
+            # 시연 예시: "2026-12-15T17:30:00+09:00". 빈 값이면 즉시 예매 가능.
+            - name: BOOKING_OPEN_AT
+              value: "2026-12-15T17:30:00+09:00"
